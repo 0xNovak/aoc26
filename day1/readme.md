@@ -11,6 +11,6 @@
   |   *pc\**   |  1.2ms  |  1.1ms  |  3.1ms  | 
   | *laptop\** |  3.6ms  |  3.2ms  |  5.3ms  | 
     
-### tested on
-*pc*     -- Core i5-11400f
-*laptop* -- Core i5-1135G7
+### tested on (debug)
+    *pc*     -- Core i5-11400f
+    *laptop* -- Core i5-1135G7

@@ -12,6 +12,7 @@
         rustup
         git
         pkg-config
+        hyperfine
       ];
       buildInputs = with pkgs; [
         gcc
