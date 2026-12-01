@@ -1,0 +1,11 @@
+.cache/
+.direnv/
+CMakeFiles/
+build/
+
+__cmake_systeminformation/
+CMakeCache.txt
+
+*-local*
+*.local*
+*.log*
