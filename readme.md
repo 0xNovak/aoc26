@@ -1,6 +1,6 @@
 # Advent of Code 2026
 ## 0xNovak
-### Times*
+### Times* UNUPDATED
 -- these are avg times for my pc(Core i5-11400f @2.6GHz)
 -- tested w/o optimalizations (debug)
 <p> if you want to see a little more in depth times look into each day's readme.md </p>

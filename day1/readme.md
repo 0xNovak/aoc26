@@ -1,4 +1,4 @@
-# Day 1
+# Day 1 UNUPDATED
 ## **part 1** --  find 3 most common values in input and take their product
   |            | **avg** | **min** | **max** |
   | ---------- | ------- | ------- | ------- |
