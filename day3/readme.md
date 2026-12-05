@@ -2,10 +2,10 @@
 ## **part 1** -- find amount of squares input has
   |            | **avg** | **min** | **max** |
   | ---------- | ------- | ------- | ------- |
-  |   *pc\**   | - | - | - | 
-  | *laptop\** | - | - | - | 
+  |   *pc\**   | 2.8s | - | - | 
+  | *laptop\** | *5-7 work days* | - | - | 
 
-## **part 2** --
+## **part 2** -- find amount of squares input has (including tilted ones)
   |            | **avg** | **min** | **max** |
   | ---------- | ------- | ------- | ------- |
   |   *pc\**   | - | - | - | 
