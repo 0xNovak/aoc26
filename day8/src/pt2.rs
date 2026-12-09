@@ -1,6 +1,5 @@
 use std::collections::VecDeque;
 //
-// REQUIREMENTS: like fucking petabyte of ram
 // -- JUST FUCKING KILL ME WHAT IS THE PATTERN
 // --- I KNOW THERE IS A WAY WHERE IS IT HOW TO GET TO IT
 // --- - in place [x] -- WHAT IS THE PATTERN
