@@ -28,11 +28,11 @@ pub fn solve(args: &[&str]) {
 
     let mut passwd_start = 0;
     let mut passwd_len = 0;
-    let mut passwd: VecDeque<char> = VecDeque::new();
+    let mut passwd_presim: VecDeque<char> = VecDeque::new();
 
     for line in input.lines() {
         if let Some(seed) = line.strip_prefix("Seed: ") {
-            passwd = seed.chars().collect();
+            passwd_presim = seed.chars().collect();
         } else if let Some(start) = line.strip_prefix("Password start: ") {
             passwd_start = start.parse::<u64>().unwrap();
         } else if let Some(len) = line.strip_prefix("Password length: ") {
@@ -40,27 +40,79 @@ pub fn solve(args: &[&str]) {
         }
     }
     passwd_start += 100000000000000;
-    for i in 1.. {
-        if passwd.len() >= (passwd_start + passwd_len) as usize {
-            break;
-        }
-        let new_chars: Vec<char> = passwd.iter().take(i).rev().copied().collect::<Vec<char>>();
-        passwd.extend(new_chars);
-        passwd.pop_front();
-        if i % 10_000 == 0 {
-            println!(
-                "i({}EE4)::Current length: {} -- {}%",
-                i / 10_000,
-                passwd.len(),
-                passwd.len() as f64 / (passwd_start + passwd_len) as f64 * 100.0
-            );
+
+    let mut ext_it: (usize, usize) = (0, 0);
+
+    // find in which iteration passwords shits are set to their target positions
+    // (pass_start..pass_start+len)
+    let mut left_most_offset = 0;
+    {
+        let mut tmp_last_index = passwd_presim.len();
+        for i in 1.. {
+            tmp_last_index += i; // use temporarly naive_iter and reasign it to i at end
+            if tmp_last_index >= passwd_start as usize && ext_it.0 == 0 {
+                left_most_offset = passwd_start as usize - tmp_last_index + i;
+                ext_it.0 = i; // left most
+            }
+            if tmp_last_index >= (passwd_start + passwd_len) as usize {
+                ext_it.1 = i; // right most
+                break;
+            }
         }
     }
+    let mut needed_iterations = 1;
+    // find in which step extremes are calculated
+    {
+        let mut tmp_last_index = passwd_presim.len();
+        for i in 1.. {
+            tmp_last_index += i; // use temporarly naive_iter and reasign it to i at end
+            if tmp_last_index >= ext_it.1 * 2 {
+                needed_iterations = i; // right most will be calculated --- i think?
+                break;
+            }
+        }
+    }
+
+    for i in 1..=needed_iterations {
+        if passwd_presim.len() >= (passwd_start + passwd_len) as usize {
+            break;
+        }
+        let new_chars: Vec<char> = passwd_presim
+            .iter()
+            .take(i)
+            .rev()
+            .copied()
+            .collect::<Vec<char>>();
+        passwd_presim.extend(new_chars);
+        passwd_presim.pop_front();
+    }
+    // 0'th char -> needed_iterations'th char of original
+
+    //simulate pass_extr_iter.0 and then .1 if they're not same and find offstet
+    let mut passwd_junk: Vec<char> = vec![];
+    passwd_junk = passwd_presim
+        .iter()
+        .skip(ext_it.0 - needed_iterations)
+        .take(ext_it.0)
+        .rev()
+        .copied()
+        .collect();
+    if ext_it.0 != ext_it.1 {
+        let chars: Vec<char> = passwd_presim
+            .iter()
+            .skip(ext_it.1 - needed_iterations)
+            .take(ext_it.1)
+            .rev()
+            .copied()
+            .collect();
+        passwd_junk.extend(chars);
+    }
+
     println!(
         "{}",
-        passwd
+        passwd_junk
             .iter()
-            .skip(passwd_start as usize)
+            .skip(left_most_offset)
             .take(passwd_len as usize)
             .collect::<String>()
     );
