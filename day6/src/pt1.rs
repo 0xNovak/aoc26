@@ -1,15 +1,15 @@
 use std::collections::{HashMap, HashSet};
-fn find_center_node(map: &HashMap<u16, HashSet<u16>>, corners: &Vec<u16>) -> u16 {
-    struct bfs_node {
+fn find_center_node(map: &HashMap<u16, HashSet<u16>>, corners: &[u16]) -> u16 {
+    struct BfsNode {
         seen: HashSet<u16>,
         current: HashSet<u16>,
         depth: u16,
     }
-    impl bfs_node {
-        fn new(start: u16) -> bfs_node {
+    impl BfsNode {
+        fn new(start: u16) -> BfsNode {
             let mut current = HashSet::new();
             current.insert(start);
-            bfs_node {
+            BfsNode {
                 seen: HashSet::new(),
                 current,
                 depth: 0,
@@ -27,11 +27,11 @@ fn find_center_node(map: &HashMap<u16, HashSet<u16>>, corners: &Vec<u16>) -> u16
             self.depth += 1;
         }
     }
-    let mut searchers: [bfs_node; 4] = [
-        bfs_node::new(corners[0]),
-        bfs_node::new(corners[1]),
-        bfs_node::new(corners[2]),
-        bfs_node::new(corners[3]),
+    let mut searchers: [BfsNode; 4] = [
+        BfsNode::new(corners[0]),
+        BfsNode::new(corners[1]),
+        BfsNode::new(corners[2]),
+        BfsNode::new(corners[3]),
     ];
     loop {
         let common = searchers[0]
